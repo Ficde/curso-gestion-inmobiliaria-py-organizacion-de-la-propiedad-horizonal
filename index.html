@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Organización de la Propiedad Horizontal</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Se desarrollan los fundamentos de la organización de la propiedad horizontal: reglamento, órganos del consorcio y funciones del administrador.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Se analizan críticamente el reglamento, los órganos del consorcio y la actuación del administrador, evaluando límites, jerarquía normativa y responsabilidades.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Se aplican situaciones problemáticas vinculadas a reglamento, asamblea, administrador y límites de competencia dentro del consorcio.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Se ejercita la aplicación operativa del reglamento, la intervención de los órganos y la correcta actuación ante situaciones administrativas concretas.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            Object.values(audioFiles).forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: 'Reglamento de copropiedad',
+                    title: 'Función estructural',
+                    instruction: 'Explicá cuál es la finalidad del reglamento dentro del régimen de propiedad horizontal.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('organiz')) c++;
+                        if (v.includes('derech')) c++;
+                        if (v.includes('obligacion')) c++;
+                        if (v.includes('regl')) c++;
+                        if (v.includes('funcionamient')) c++;
+                        if (v.includes('consorci')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'Pensá en qué documento fija las reglas básicas del edificio.',
+                    explanation: 'El reglamento organiza la propiedad horizontal definiendo derechos, obligaciones y reglas de funcionamiento del consorcio.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Naturaleza jurídica del reglamento',
+                    title: 'Carácter obligatorio',
+                    instruction: '¿Por qué el reglamento tiene carácter obligatorio para propietarios y ocupantes?',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('obligatori')) c++;
+                        if (v.includes('norm')) c++;
+                        if (v.includes('intern')) c++;
+                        if (v.includes('cumplimient')) c++;
+                        if (v.includes('impon')) c++;
+                        if (v.includes('propietari')) c++;
+                        if (v.includes('ocupant')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'Recordá que no es un simple acuerdo informal.',
+                    explanation: 'El reglamento es norma interna obligatoria que impone cumplimiento a propietarios y ocupantes.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Contenido del reglamento',
+                    title: 'Elementos esenciales',
+                    instruction: 'Seleccioná los elementos que forman parte del reglamento.',
+                    items: [
+                        { text: 'Normas de funcionamiento del consorcio', correct: true },
+                        { text: 'Porcentajes de copropiedad', correct: true },
+                        { text: 'Determinación de unidades funcionales', correct: true },
+                        { text: 'Decisiones individuales sin procedimiento', correct: false }
+                    ],
+                    tutor: 'Identificá los elementos que estructuran organización y funcionamiento.',
+                    explanation: 'El reglamento define unidades, porcentajes y normas de funcionamiento que organizan derechos y obligaciones.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Asamblea de propietarios',
+                    title: 'Órgano decisorio',
+                    instruction: 'Definí cuál es el rol principal de la asamblea dentro del consorcio.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('decision')) c++;
+                        if (v.includes('mayori')) c++;
+                        if (v.includes('autorid')) c++;
+                        if (v.includes('maxim')) c++;
+                        if (v.includes('organ')) c++;
+                        if (v.includes('consorci')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'Pensá quién aprueba presupuestos y designa autoridades.',
+                    explanation: 'La asamblea es el órgano de decisiones por mayoría y ejerce la máxima autoridad del consorcio.'
+                },
+                {
+                    type: 'blanks',
+                    badge: 'Función del administrador',
+                    title: 'Naturaleza del cargo',
+                    instruction: 'Completá la frase.<br><br>El administrador es el órgano ______ del consorcio y actúa como su ______ legal.',
+                    blanks: ['ejecutivo', 'representante'],
+                    tutor: 'Diferenciá decidir de ejecutar.',
+                    explanation: 'El administrador es órgano ejecutivo y representante legal que ejecuta decisiones aprobadas.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Reglamento interno',
+                    title: 'Normas de convivencia',
+                    instruction: 'Explicá qué regula el reglamento interno y cómo se diferencia del reglamento de copropiedad.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('convivenc')) c++;
+                        if (v.includes('us')) c++;
+                        if (v.includes('norm')) c++;
+                        if (v.includes('cotidian')) c++;
+                        if (v.includes('organiz')) c++;
+                        if (v.includes('juridic')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'Uno organiza jurídicamente y el otro regula conductas cotidianas.',
+                    explanation: 'El reglamento interno regula convivencia y uso cotidiano, mientras que el reglamento de copropiedad organiza estructura y normas jurídicas.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Competencias del administrador',
+                    title: 'Funciones operativas',
+                    instruction: 'Identificá funciones propias del administrador.',
+                    items: [
+                        { text: 'Ejecutar decisiones de asamblea', correct: true },
+                        { text: 'Representar al consorcio', correct: true },
+                        { text: 'Administrar fondos comunes', correct: true },
+                        { text: 'Modificar el reglamento unilateralmente', correct: false }
+                    ],
+                    tutor: 'Pensá en ejecución y gestión, no en poder normativo.',
+                    explanation: 'El administrador ejecuta decisiones, gestiona fondos y representa al consorcio sin facultad de modificar normas.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Quórum en asamblea',
+                    title: 'Validez de decisiones',
+                    instruction: 'Definí qué es el quórum y por qué resulta indispensable para la validez de la asamblea.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('presenci')) c++;
+                        if (v.includes('minim')) c++;
+                        if (v.includes('valid')) c++;
+                        if (v.includes('mayori')) c++;
+                        if (v.includes('requer')) c++;
+                        if (v.includes('decision')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'Sin cantidad suficiente de participantes no hay decisión válida.',
+                    explanation: 'El quórum es la presencia mínima requerida para otorgar validez a las decisiones adoptadas por mayoría.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Derechos y obligaciones',
+                    title: 'Identificación correcta',
+                    instruction: 'Marca afirmaciones correctas sobre propietarios y consorcio',
+                    items: [
+                        { text: 'El reglamento carece de fuerza obligatoria.', color: 'red' },
+                        { text: 'Los propietarios deben contribuir a gastos comunes.', color: 'green' },
+                        { text: 'La asamblea puede designar o remover al administrador.', color: 'green' },
+                        { text: 'El administrador puede actuar sin límites ni control.', color: 'red' }
+                    ],
+                    tutor: 'Relacioná obligación, autoridad y control.',
+                    explanation: 'La propiedad horizontal combina obligaciones económicas, autoridad de la asamblea y control sobre la gestión.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Organización del consorcio',
+                    title: 'Relación entre órganos',
+                    instruction: 'Explicá por qué es necesario que cada órgano del consorcio actúe dentro de su competencia.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('roles')) c++;
+                        if (v.includes('competenci')) c++;
+                        if (v.includes('equilibri')) c++;
+                        if (v.includes('legal')) c++;
+                        if (v.includes('funcionamient')) c++;
+                        if (v.includes('respet')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'Pensá en qué sucede cuando se confunden funciones.',
+                    explanation: 'El respeto de roles y competencias garantiza equilibrio, legalidad y correcto funcionamiento del consorcio.'
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: 'Jerarquía normativa',
+                    title: 'Prevalencia del reglamento',
+                    instruction: 'Analizá qué ocurre si una decisión de asamblea contradice lo establecido en el reglamento.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('jerarqui')) c++;
+                        if (v.includes('reglament')) c++;
+                        if (v.includes('validez')) c++;
+                        if (v.includes('pierd')) c++;
+                        if (v.includes('contrad')) c++;
+                        if (v.includes('impon')) c++;
+                        if (v.includes('respet')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'Pensá cuál es la norma interna de mayor jerarquía.',
+                    explanation: 'Si la decisión contradice el reglamento pierde validez, ya que la jerarquía normativa impone respeto obligatorio a sus disposiciones.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Límite del poder decisorio',
+                    title: 'Alcance de la asamblea',
+                    instruction: 'Explicá por qué la asamblea, aun siendo órgano máximo, no puede decidir de manera ilimitada.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('limit')) c++;
+                        if (v.includes('ley')) c++;
+                        if (v.includes('reglament')) c++;
+                        if (v.includes('ajust')) c++;
+                        if (v.includes('decision')) c++;
+                        if (v.includes('marc')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'Recordá que ningún órgano está por encima del marco legal.',
+                    explanation: 'La asamblea tiene límites impuestos por la ley y el reglamento, por lo que sus decisiones deben ajustarse a ese marco.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Responsabilidad del administrador',
+                    title: 'Exceso de funciones',
+                    instruction: 'Identificá situaciones que implican exceso en las funciones del administrador.',
+                    items: [
+                        { text: 'Actuar fuera del mandato otorgado', correct: true },
+                        { text: 'Ejecutar decisiones aprobadas', correct: false },
+                        { text: 'Modificar el reglamento', correct: true },
+                        { text: 'Decidir obras extraordinarias sin autorización', correct: true }
+                    ],
+                    tutor: 'Diferenciá ejecutar de decidir o crear normas.',
+                    explanation: 'Existe exceso cuando el administrador actúa fuera del mandato, modifica normas o decide sin autorización de la asamblea.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Control y transparencia',
+                    title: 'Rendición de cuentas',
+                    instruction: 'Analizá por qué la rendición de cuentas es esencial para la legitimidad del administrador.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('control')) c++;
+                        if (v.includes('transparenci')) c++;
+                        if (v.includes('gestion')) c++;
+                        if (v.includes('garantiz')) c++;
+                        if (v.includes('fond')) c++;
+                        if (v.includes('comun')) c++;
+                        if (v.includes('legitim')) c++;
+                        if (v.includes('fortalec')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'Pensá en la administración de fondos comunes.',
+                    explanation: 'La rendición garantiza control y transparencia sobre la gestión de fondos comunes, fortaleciendo la legitimidad del administrador.'
+                },
+                {
+                    type: 'blanks',
+                    badge: 'Competencias diferenciadas',
+                    title: 'Separación de funciones',
+                    instruction: 'Completá la frase.<br><br>La asamblea ______ y autoriza, mientras que el administrador ______ las decisiones adoptadas.',
+                    blanks: ['decide', 'ejecuta'],
+                    tutor: 'Identificá órgano decisorio y órgano ejecutivo.',
+                    explanation: 'La asamblea decide y autoriza, y el administrador ejecuta conforme a sus competencias.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Reglamento interno',
+                    title: 'Alcance limitado',
+                    instruction: 'Explicá por qué el reglamento interno no puede contradecir al reglamento de copropiedad.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('subordinacion')) c++;
+                        if (v.includes('jerarqui')) c++;
+                        if (v.includes('validez')) c++;
+                        if (v.includes('reglament')) c++;
+                        if (v.includes('copropied')) c++;
+                        if (v.includes('afect')) c++;
+                        if (v.includes('limit')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'Pensá en el orden normativo dentro del consorcio.',
+                    explanation: 'El reglamento interno está subordinado por jerarquía y no puede afectar la validez del reglamento de copropiedad.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Facultades del consorcio',
+                    title: 'Intervención sobre bienes',
+                    instruction: 'Seleccioná acciones que el consorcio puede ejercer conforme a sus facultades.',
+                    items: [
+                        { text: 'Aprobar presupuestos', correct: true },
+                        { text: 'Designar administrador', correct: true },
+                        { text: 'Administrar bienes comunes', correct: true },
+                        { text: 'Intervenir libremente en unidades privadas', correct: false }
+                    ],
+                    tutor: 'Diferenciá bienes comunes de unidades privadas.',
+                    explanation: 'El consorcio administra bienes comunes, aprueba presupuestos y designa administrador dentro sus facultades legales.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Equilibrio institucional',
+                    title: 'Prevención de conflictos',
+                    instruction: 'Analizá cómo la correcta delimitación de competencias previene conflictos internos.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('roles')) c++;
+                        if (v.includes('competenci')) c++;
+                        if (v.includes('equilibri')) c++;
+                        if (v.includes('evit')) c++;
+                        if (v.includes('conflict')) c++;
+                        if (v.includes('delimit')) c++;
+                        if (v.includes('clar')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'Pensá qué sucede cuando se superponen funciones.',
+                    explanation: 'La delimitación clara de roles y competencias mantiene equilibrio y evita conflictos en la organización del consorcio.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Evaluación de principios',
+                    title: 'Organización del consorcio',
+                    instruction: 'Marca afirmaciones correctas',
+                    items: [
+                        { text: 'La asamblea es órgano decisorio.', color: 'green' },
+                        { text: 'El reglamento tiene fuerza obligatoria.', color: 'green' },
+                        { text: 'El administrador puede crear normas sin aprobación.', color: 'red' },
+                        { text: 'El consejo puede sustituir permanentemente a la asamblea.', color: 'red' }
+                    ],
+                    tutor: 'Relacioná jerarquía normativa con funciones orgánicas.',
+                    explanation: 'El consorcio funciona con jerarquía normativa, órgano decisorio y límites claros en cada competencia.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Responsabilidad institucional',
+                    title: 'Consecuencias del incumplimiento',
+                    instruction: 'Explicá qué puede ocurrir cuando un órgano actúa fuera de su competencia.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('responsabil')) c++;
+                        if (v.includes('invalidez')) c++;
+                        if (v.includes('exceso')) c++;
+                        if (v.includes('afect')) c++;
+                        if (v.includes('legal')) c++;
+                        if (v.includes('funcionamient')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'Pensá en efectos jurídicos y posibles reclamos.',
+                    explanation: 'El exceso genera responsabilidad e invalidez de actos, afectando la legalidad y funcionamiento del consorcio.'
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: 'Gasto extraordinario sin autorización',
+                    title: 'Validez de la decisión',
+                    instruction: 'El administrador contrata una obra estructural importante sin aprobación previa de la asamblea. Analizá si su actuación es válida.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('mandat')) c++;
+                        if (v.includes('autorizacion')) c++;
+                        if (v.includes('responsabil')) c++;
+                        if (v.includes('invalid')) c++;
+                        if (v.includes('exced')) c++;
+                        if (v.includes('fuer')) c++;
+                        if (v.includes('competenci')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'Recordá quién decide y quién ejecuta.',
+                    explanation: 'La actuación es inválida si excede el mandato sin autorización, generando posible responsabilidad por actuar fuera de competencia.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Competencias de los órganos',
+                    title: 'Identificación de roles',
+                    instruction: 'Marca afirmaciones correctas sobre órganos del consorcio',
+                    items: [
+                        { text: 'El administrador puede modificar reglamentos por urgencia.', color: 'red' },
+                        { text: 'El consejo tiene función consultiva y de control.', color: 'green' },
+                        { text: 'El consejo reemplaza a la asamblea en decisiones estructurales.', color: 'red' },
+                        { text: 'La asamblea autoriza presupuestos y obras.', color: 'green' }
+                    ],
+                    tutor: 'Diferenciá funciones decisorias, ejecutivas y consultivas.',
+                    explanation: 'La asamblea decide, el administrador ejecuta y el consejo controla sin sustituir competencias.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Conflicto por uso indebido',
+                    title: 'Aplicación del reglamento',
+                    instruction: 'Un propietario utiliza un espacio común para fines personales permanentes. Analizá cómo debe intervenir el consorcio.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('reglament')) c++;
+                        if (v.includes('us')) c++;
+                        if (v.includes('comun')) c++;
+                        if (v.includes('limit')) c++;
+                        if (v.includes('aplic')) c++;
+                        if (v.includes('restablec')) c++;
+                        if (v.includes('exig')) c++;
+                        if (v.includes('cumplimient')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'Pensá en la obligatoriedad del reglamento.',
+                    explanation: 'El consorcio debe aplicar el reglamento para restablecer el uso común y exigir cumplimiento de los límites establecidos.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Procedimiento ante infracción',
+                    title: 'Actuación correcta',
+                    instruction: 'Seleccioná los pasos adecuados ante incumplimiento del reglamento.',
+                    items: [
+                        { text: 'Notificación formal al infractor', correct: true },
+                        { text: 'Registro de la situación', correct: true },
+                        { text: 'Aplicación directa de sanción sin aviso', correct: false },
+                        { text: 'Intervención conforme al reglamento', correct: true }
+                    ],
+                    tutor: 'Pensá en debido procedimiento y respaldo normativo.',
+                    explanation: 'Ante infracción se requiere notificación, registro y actuación conforme al reglamento respetando procedimiento.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Asamblea sin quórum',
+                    title: 'Validez de resoluciones',
+                    instruction: 'Se adopta una decisión importante sin alcanzarse el quórum mínimo. Analizá su validez.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('quorum')) c++;
+                        if (v.includes('validez')) c++;
+                        if (v.includes('mayori')) c++;
+                        if (v.includes('presenci')) c++;
+                        if (v.includes('minim')) c++;
+                        if (v.includes('requer')) c++;
+                        if (v.includes('no')) c++;
+                        if (v.includes('hay')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'Sin presencia mínima no hay decisión válida.',
+                    explanation: 'Sin quórum no hay validez jurídica, ya que la mayoría solo opera con presencia mínima requerida.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Actuación del administrador',
+                    title: 'Límites del mandato',
+                    instruction: 'Marca afirmaciones correctas',
+                    items: [
+                        { text: 'Puede decidir gastos extraordinarios libremente.', color: 'red' },
+                        { text: 'No responde por actos realizados fuera del mandato.', color: 'red' },
+                        { text: 'El administrador puede actuar en urgencias justificadas.', color: 'green' },
+                        { text: 'Debe rendir cuentas a la asamblea.', color: 'green' }
+                    ],
+                    tutor: 'Relacioná mandato, urgencia y responsabilidad.',
+                    explanation: 'El administrador actúa dentro del mandato, rinde cuentas y responde por excesos salvo urgencias justificadas.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Modificación del reglamento',
+                    title: 'Competencia necesaria',
+                    instruction: 'Un grupo reducido decide cambiar una cláusula del reglamento sin convocatoria formal. Analizá si es procedente.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('reglament')) c++;
+                        if (v.includes('mayori')) c++;
+                        if (v.includes('procedimient')) c++;
+                        if (v.includes('requier')) c++;
+                        if (v.includes('sin')) c++;
+                        if (v.includes('carec')) c++;
+                        if (v.includes('validez')) c++;
+                        if (v.includes('formal')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'Pensá en mayorías y formalidades.',
+                    explanation: 'La modificación requiere mayoría y procedimiento formal; sin ellos carece de validez reglamentaria.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Facultades materiales',
+                    title: 'Intervención legítima',
+                    instruction: 'Identificá intervenciones legítimas del consorcio sobre bienes comunes.',
+                    items: [
+                        { text: 'Contratación de servicios comunes', correct: true },
+                        { text: 'Apropiación individual de áreas comunes', correct: false },
+                        { text: 'Gestión de fondos colectivos', correct: true },
+                        { text: 'Mantenimiento estructural', correct: true }
+                    ],
+                    tutor: 'Centrate en bienes comunes y gestión colectiva.',
+                    explanation: 'El consorcio mantiene estructura, contrata servicios y gestiona fondos colectivos conforme a sus facultades.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Confusión de roles',
+                    title: 'Consecuencias institucionales',
+                    instruction: 'Analizá qué consecuencias genera que el administrador asuma funciones decisorias propias de la asamblea.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('competenci')) c++;
+                        if (v.includes('exceso')) c++;
+                        if (v.includes('invalidez')) c++;
+                        if (v.includes('responsabil')) c++;
+                        if (v.includes('confusion')) c++;
+                        if (v.includes('produc')) c++;
+                        if (v.includes('act')) c++;
+                        if (v.includes('institucional')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'Pensá en separación de funciones.',
+                    explanation: 'La confusión de competencias produce exceso, invalidez de actos y posibles responsabilidades institucionales.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Evaluación integral de escenarios',
+                    title: 'Organización y límites',
+                    instruction: 'Marca afirmaciones correctas',
+                    items: [
+                        { text: 'La asamblea puede actuar contra el marco normativo.', color: 'red' },
+                        { text: 'El reglamento organiza la vida del consorcio.', color: 'green' },
+                        { text: 'El consejo gobierna y decide por sí solo.', color: 'red' },
+                        { text: 'El administrador ejecuta decisiones aprobadas.', color: 'green' }
+                    ],
+                    tutor: 'Recordá la jerarquía normativa y la separación de órganos.',
+                    explanation: 'El funcionamiento correcto exige reglamento obligatorio, asamblea decisoria y administrador ejecutivo dentro de sus límites.'
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: 'Convocatoria a asamblea',
+                    title: 'Requisitos básicos',
+                    instruction: 'Seleccioná los elementos necesarios para que una convocatoria a asamblea sea válida.',
+                    items: [
+                        { text: 'Decisión unilateral sin aviso', correct: false },
+                        { text: 'Indicación de orden del día', correct: true },
+                        { text: 'Notificación formal a propietarios', correct: true },
+                        { text: 'Respeto de plazos establecidos', correct: true }
+                    ],
+                    tutor: 'Pensá en procedimiento y formalidad.',
+                    explanation: 'La convocatoria válida requiere notificación formal, orden del día y respeto de plazos conforme al reglamento.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Ejecución de decisiones',
+                    title: 'Actuación del administrador',
+                    instruction: 'Explicá qué debe hacer el administrador una vez que la asamblea aprueba un presupuesto anual.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('ejecucion')) c++;
+                        if (v.includes('gestion')) c++;
+                        if (v.includes('rendicion')) c++;
+                        if (v.includes('presupuest')) c++;
+                        if (v.includes('aprob')) c++;
+                        if (v.includes('fond')) c++;
+                        if (v.includes('periodic')) c++;
+                        if (v.includes('realiz')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'Pensá en administración operativa posterior a la decisión.',
+                    explanation: 'Debe ejecutar el presupuesto aprobado, gestionar fondos y realizar rendición periódica de su gestión.'
+                },
+                {
+                    type: 'blanks',
+                    badge: 'Separación de funciones',
+                    title: 'Órganos diferenciados',
+                    instruction: 'Completá la frase.<br><br>La asamblea ______ las decisiones fundamentales y el administrador las ______ dentro del marco reglamentario.',
+                    blanks: ['aprueba', 'ejecuta'],
+                    tutor: 'Diferenciá función decisoria de función ejecutiva.',
+                    explanation: 'La asamblea aprueba decisiones y el administrador ejecuta conforme al reglamento y sus competencias.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Gestión de fondos',
+                    title: 'Control y responsabilidad',
+                    instruction: 'Marca afirmaciones correctas',
+                    items: [
+                        { text: 'El administrador debe administrar fondos comunes con transparencia.', color: 'green' },
+                        { text: 'Puede disponer libremente de fondos sin respaldo.', color: 'red' },
+                        { text: 'La asamblea puede exigir rendición de cuentas.', color: 'green' },
+                        { text: 'No existen controles sobre la gestión económica.', color: 'red' }
+                    ],
+                    tutor: 'Relacioná gestión económica con control y responsabilidad.',
+                    explanation: 'La gestión de fondos exige transparencia, rendición de cuentas y control por parte de la asamblea.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Uso de bienes comunes',
+                    title: 'Autorización previa',
+                    instruction: 'Explicá por qué cualquier modificación en bienes comunes requiere autorización previa.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('bien')) c++;
+                        if (v.includes('comun')) c++;
+                        if (v.includes('autorizacion')) c++;
+                        if (v.includes('reglament')) c++;
+                        if (v.includes('pertenec')) c++;
+                        if (v.includes('tod')) c++;
+                        if (v.includes('regul')) c++;
+                        if (v.includes('modific')) c++;
+                        if (v.includes('requier')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'Pensá en la copropiedad y derechos compartidos.',
+                    explanation: 'Las modificaciones requieren autorización porque los bienes comunes pertenecen a todos y están regulados por el reglamento.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Intervención ante incumplimiento',
+                    title: 'Procedimiento adecuado',
+                    instruction: 'Seleccioná acciones correctas frente al incumplimiento de normas internas.',
+                    items: [
+                        { text: 'Aplicar sanción sin procedimiento', correct: false },
+                        { text: 'Actuar conforme al reglamento', correct: true },
+                        { text: 'Notificar formalmente', correct: true },
+                        { text: 'Registrar el hecho', correct: true }
+                    ],
+                    tutor: 'Recordá la importancia del procedimiento y respaldo normativo.',
+                    explanation: 'El procedimiento adecuado incluye notificación, registro y actuación conforme al reglamento vigente.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Función del consejo',
+                    title: 'Control y asesoramiento',
+                    instruction: 'Explicá cuál es el rol del consejo dentro de la estructura del consorcio.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('control')) c++;
+                        if (v.includes('asesoramient')) c++;
+                        if (v.includes('colaboracion')) c++;
+                        if (v.includes('cumpl')) c++;
+                        if (v.includes('funcion')) c++;
+                        if (v.includes('sin')) c++;
+                        if (v.includes('asum')) c++;
+                        if (v.includes('decision')) c++;
+                        if (v.includes('ejecutiv')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'No es órgano decisorio ni ejecutivo.',
+                    explanation: 'El consejo cumple función de control y asesoramiento, colaborando sin asumir decisiones ejecutivas.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Validez de actos',
+                    title: 'Actuación conforme a competencia',
+                    instruction: 'Marca afirmaciones correctas',
+                    items: [
+                        { text: 'Un órgano que actúa fuera de su competencia puede generar invalidez.', color: 'green' },
+                        { text: 'Las decisiones pueden adoptarse sin respetar el reglamento.', color: 'red' },
+                        { text: 'La separación de funciones evita conflictos.', color: 'green' },
+                        { text: 'El administrador puede reemplazar permanentemente a la asamblea.', color: 'red' }
+                    ],
+                    tutor: 'Relacioná competencia con validez institucional.',
+                    explanation: 'La validez institucional exige respeto de competencias, reglamento y separación de funciones.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Responsabilidad por exceso',
+                    title: 'Consecuencias jurídicas',
+                    instruction: 'Explicá qué sucede cuando el administrador actúa más allá de su mandato.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        let c = 0;
+                        if (v.includes('exceso')) c++;
+                        if (v.includes('responsabil')) c++;
+                        if (v.includes('limit')) c++;
+                        if (v.includes('mandat')) c++;
+                        if (v.includes('gener')) c++;
+                        if (v.includes('actu')) c++;
+                        if (v.includes('fuer')) c++;
+                        if (v.includes('establec')) c++;
+                        return c >= 2;
+                    },
+                    tutor: 'Pensá en consecuencias personales e institucionales.',
+                    explanation: 'El exceso de mandato genera responsabilidad por actuar fuera de los límites establecidos.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Principios organizativos',
+                    title: 'Bases del funcionamiento',
+                    instruction: 'Seleccioná principios fundamentales para el funcionamiento adecuado del consorcio.',
+                    items: [
+                        { text: 'Decisiones colectivas', correct: true },
+                        { text: 'Actuación arbitraria', correct: false },
+                        { text: 'Separación de competencias', correct: true },
+                        { text: 'Respeto al reglamento', correct: true }
+                    ],
+                    tutor: 'Identificá bases que garantizan legalidad y equilibrio.',
+                    explanation: 'El funcionamiento adecuado se basa en respeto al reglamento, separación de competencias y decisiones colectivas.'
+                }
+            ]
+        };
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
